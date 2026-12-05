@@ -1,4 +1,39 @@
 -- =========================================
+-- Section 0: Database setup (PostgreSQL)
+-- Loads cleaned_data/Sample_Superstore_final.csv
+-- =========================================
+
+DROP TABLE IF EXISTS shopsphere_sales;
+
+CREATE TABLE shopsphere_sales (
+    row_id        INTEGER PRIMARY KEY,
+    order_id      VARCHAR(20)  NOT NULL,
+    order_date    DATE         NOT NULL,
+    ship_date     DATE         NOT NULL,
+    ship_mode     VARCHAR(20),
+    customer_id   VARCHAR(10)  NOT NULL,
+    segment       VARCHAR(20),
+    country       VARCHAR(50),
+    city          VARCHAR(50),
+    state         VARCHAR(50),
+    region        VARCHAR(10),
+    product_id    VARCHAR(20)  NOT NULL,
+    category      VARCHAR(30),
+    sub_category  VARCHAR(30),
+    product_name  TEXT,
+    sales         NUMERIC(12,4),
+    quantity      INTEGER,
+    discount      NUMERIC(4,2),
+    profit        NUMERIC(12,4)
+);
+
+-- Dates in the CSV are MM-DD-YYYY, so tell PostgreSQL to read month first
+SET datestyle = 'ISO, MDY';
+
+-- psql client-side import (change the path to your machine):
+-- \copy shopsphere_sales FROM 'cleaned_data/Sample_Superstore_final.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+
+-- =========================================
 -- Section 1: Basic Business KPIs
 -- =========================================
 
@@ -93,7 +128,7 @@ ORDER BY total_quantity_sold DESC
 LIMIT 10;
 
 -- =========================================
--- Section 3: Section 3: Customer Analysis
+-- Section 3: Customer Analysis
 -- =========================================
 
 --Query-13 :- Top Customers by Sales --

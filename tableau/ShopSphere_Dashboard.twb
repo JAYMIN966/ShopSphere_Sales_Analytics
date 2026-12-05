@@ -1,0 +1,931 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.2.0 (20262.26.0603.1643)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='ShopSphere Sales' inline='true' name='federated.1shopsphere' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='shopsphere_tableau' name='textscan.1shopsphere'>
+            <connection class='textscan' directory="C:/Users/jaymin/OneDrive/Desktop/New Project/tableau" filename='shopsphere_tableau.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1shopsphere' name='shopsphere_tableau.csv' table='[shopsphere_tableau#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='row_id' ordinal='0' />
+            <column datatype='string' name='order_id' ordinal='1' />
+            <column datatype='date' name='order_date' ordinal='2' />
+            <column datatype='date' name='ship_date' ordinal='3' />
+            <column datatype='string' name='ship_mode' ordinal='4' />
+            <column datatype='string' name='customer_id' ordinal='5' />
+            <column datatype='string' name='segment' ordinal='6' />
+            <column datatype='string' name='country' ordinal='7' />
+            <column datatype='string' name='city' ordinal='8' />
+            <column datatype='string' name='state' ordinal='9' />
+            <column datatype='string' name='region' ordinal='10' />
+            <column datatype='string' name='product_id' ordinal='11' />
+            <column datatype='string' name='category' ordinal='12' />
+            <column datatype='string' name='sub_category' ordinal='13' />
+            <column datatype='string' name='product_name' ordinal='14' />
+            <column datatype='real' name='sales' ordinal='15' />
+            <column datatype='integer' name='quantity' ordinal='16' />
+            <column datatype='real' name='discount' ordinal='17' />
+            <column datatype='real' name='profit' ordinal='18' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Row ID" datatype='integer' name='[row_id]' role='dimension' type='ordinal' />
+      <column caption="Order ID" datatype='string' name='[order_id]' role='dimension' type='nominal' />
+      <column caption="Order Date" datatype='date' name='[order_date]' role='dimension' type='ordinal' />
+      <column caption="Ship Date" datatype='date' name='[ship_date]' role='dimension' type='ordinal' />
+      <column caption="Ship Mode" datatype='string' name='[ship_mode]' role='dimension' type='nominal' />
+      <column caption="Customer ID" datatype='string' name='[customer_id]' role='dimension' type='nominal' />
+      <column caption="Segment" datatype='string' name='[segment]' role='dimension' type='nominal' />
+      <column caption="Country" datatype='string' name='[country]' role='dimension' semantic-role='[Country].[Name]' type='nominal' />
+      <column caption="City" datatype='string' name='[city]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption="State" datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption="Region" datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column caption="Product ID" datatype='string' name='[product_id]' role='dimension' type='nominal' />
+      <column caption="Category" datatype='string' name='[category]' role='dimension' type='nominal' />
+      <column caption="Sub-Category" datatype='string' name='[sub_category]' role='dimension' type='nominal' />
+      <column caption="Product Name" datatype='string' name='[product_name]' role='dimension' type='nominal' />
+      <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+      <column caption="Quantity" datatype='integer' name='[quantity]' role='measure' type='quantitative' />
+      <column caption="Discount" datatype='real' default-format="p0.0%" name='[discount]' role='measure' type='quantitative' />
+      <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+      <column caption="Profit Margin" datatype='real' default-format="p0.0%" name='[Calculation_Margin]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([profit]) / SUM([sales])" />
+      </column>
+      <column caption="Profit or Loss" datatype='string' name='[Calculation_PL]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF SUM([profit]) &gt;= 0 THEN "Profit" ELSE "Loss" END' />
+      </column>
+      <column caption="Discount Band" datatype='string' name='[Calculation_Band]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [discount] = 0 THEN "0%"&#10;ELSEIF [discount] &lt;= 0.2 THEN "1-20%"&#10;ELSEIF [discount] &lt;= 0.4 THEN "21-40%"&#10;ELSEIF [discount] &lt;= 0.6 THEN "41-60%"&#10;ELSE "&gt;60%" END' />
+      </column>
+      <column caption="Shipping Days" datatype='integer' name='[Calculation_ShipDays]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula="DATEDIFF('day', [order_date], [ship_date])" />
+      </column>
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[usr:Calculation_PL:nk]' type='palette'>
+            <map to='#e34948'>
+              <bucket>&quot;Loss&quot;</bucket>
+            </map>
+            <map to='#2a78d6'>
+              <bucket>&quot;Profit&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+    </datasource>
+  </datasources>
+  <mapsources>
+    <mapsource name='Tableau' />
+  </mapsources>
+  <worksheets>
+    <worksheet name="KPI Sales">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Total Sales</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+        <column-instance column='[sales]' derivation='Sum' name='[sum:sales:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+            <text column='[federated.1shopsphere].[sum:sales:qk]' />
+            </encodings>
+          <customized-label>
+            <formatted-text>
+              <run bold='true' fontcolor='#0b0b0b' fontsize='26'>&lt;[federated.1shopsphere].[sum:sales:qk]&gt;</run>
+            </formatted-text>
+          </customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Profit">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Total Profit</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column-instance column='[profit]' derivation='Sum' name='[sum:profit:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+            <text column='[federated.1shopsphere].[sum:profit:qk]' />
+            </encodings>
+          <customized-label>
+            <formatted-text>
+              <run bold='true' fontcolor='#2a78d6' fontsize='26'>&lt;[federated.1shopsphere].[sum:profit:qk]&gt;</run>
+            </formatted-text>
+          </customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Margin">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit Margin</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit Margin" datatype='real' default-format="p0.0%" name='[Calculation_Margin]' role='measure' type='quantitative'>
+          <calculation class='tableau' formula="SUM([profit]) / SUM([sales])" />
+        </column>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+        <column-instance column='[Calculation_Margin]' derivation='User' name='[usr:Calculation_Margin:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+            <text column='[federated.1shopsphere].[usr:Calculation_Margin:qk]' />
+            </encodings>
+          <customized-label>
+            <formatted-text>
+              <run bold='true' fontcolor='#0b0b0b' fontsize='26'>&lt;[federated.1shopsphere].[usr:Calculation_Margin:qk]&gt;</run>
+            </formatted-text>
+          </customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Orders">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Orders</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Order ID" datatype='string' name='[order_id]' role='dimension' type='nominal' />
+        <column-instance column='[order_id]' derivation='CountD' name='[ctd:order_id:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+            <text column='[federated.1shopsphere].[ctd:order_id:qk]' />
+            </encodings>
+          <customized-label>
+            <formatted-text>
+              <run bold='true' fontcolor='#0b0b0b' fontsize='26'>&lt;[federated.1shopsphere].[ctd:order_id:qk]&gt;</run>
+            </formatted-text>
+          </customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Discount">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Average Discount</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Discount" datatype='real' default-format="p0.0%" name='[discount]' role='measure' type='quantitative' />
+        <column-instance column='[discount]' derivation='Avg' name='[avg:discount:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+            <text column='[federated.1shopsphere].[avg:discount:qk]' />
+            </encodings>
+          <customized-label>
+            <formatted-text>
+              <run bold='true' fontcolor='#e34948' fontsize='26'>&lt;[federated.1shopsphere].[avg:discount:qk]&gt;</run>
+            </formatted-text>
+          </customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="Monthly Sales Trend">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Monthly sales, 2014-2017 (peaks every Sep, Nov, Dec)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Order Date" datatype='date' name='[order_date]' role='dimension' type='ordinal' />
+        <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+        <column-instance column='[sales]' derivation='Sum' name='[sum:sales:qk]' pivot='key' type='quantitative' />
+        <column-instance column='[order_date]' derivation='Month-Trunc' name='[tmn:order_date:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[sum:sales:qk]</rows>
+        <cols>[federated.1shopsphere].[tmn:order_date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Margin by Year">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit margin by year (dipped in 2017)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit Margin" datatype='real' default-format="p0.0%" name='[Calculation_Margin]' role='measure' type='quantitative'>
+          <calculation class='tableau' formula="SUM([profit]) / SUM([sales])" />
+        </column>
+        <column caption="Order Date" datatype='date' name='[order_date]' role='dimension' type='ordinal' />
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+        <column-instance column='[Calculation_Margin]' derivation='User' name='[usr:Calculation_Margin:qk]' pivot='key' type='quantitative' />
+        <column-instance column='[order_date]' derivation='Year' name='[yr:order_date:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+            <text column='[federated.1shopsphere].[usr:Calculation_Margin:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[usr:Calculation_Margin:qk]</rows>
+        <cols>[federated.1shopsphere].[yr:order_date:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Profit by Category">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit by category (Furniture barely profits)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit or Loss" datatype='string' name='[Calculation_PL]' role='measure' type='nominal'>
+          <calculation class='tableau' formula='IF SUM([profit]) &gt;= 0 THEN "Profit" ELSE "Loss" END' />
+        </column>
+        <column caption="Category" datatype='string' name='[category]' role='dimension' type='nominal' />
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column-instance column='[category]' derivation='None' name='[none:category:nk]' pivot='key' type='nominal' />
+        <column-instance column='[profit]' derivation='Sum' name='[sum:profit:qk]' pivot='key' type='quantitative' />
+        <column-instance column='[Calculation_PL]' derivation='User' name='[usr:Calculation_PL:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+        <sort class='computed' column='[federated.1shopsphere].[none:category:nk]' direction='DESC' using='[federated.1shopsphere].[sum:profit:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <color column='[federated.1shopsphere].[usr:Calculation_PL:nk]' />
+            <text column='[federated.1shopsphere].[sum:profit:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[none:category:nk]</rows>
+        <cols>[federated.1shopsphere].[sum:profit:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Profit by Region">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit margin by region</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit Margin" datatype='real' default-format="p0.0%" name='[Calculation_Margin]' role='measure' type='quantitative'>
+          <calculation class='tableau' formula="SUM([profit]) / SUM([sales])" />
+        </column>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="Region" datatype='string' name='[region]' role='dimension' type='nominal' />
+        <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+        <column-instance column='[region]' derivation='None' name='[none:region:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Calculation_Margin]' derivation='User' name='[usr:Calculation_Margin:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+        <sort class='computed' column='[federated.1shopsphere].[none:region:nk]' direction='DESC' using='[federated.1shopsphere].[usr:Calculation_Margin:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <text column='[federated.1shopsphere].[usr:Calculation_Margin:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[none:region:nk]</rows>
+        <cols>[federated.1shopsphere].[usr:Calculation_Margin:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Profit Map">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit by state (red = loss)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="State" datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+        <column-instance column='[state]' derivation='None' name='[none:state:nk]' pivot='key' type='nominal' />
+        <column-instance column='[profit]' derivation='Sum' name='[sum:profit:qk]' pivot='key' type='quantitative' />
+        <column caption='Latitude (generated)' datatype='real' name='[Latitude (generated)]' role='measure' type='quantitative' />
+        <column caption='Longitude (generated)' datatype='real' name='[Longitude (generated)]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.1shopsphere].[sum:profit:qk]' palette='red_blue_diverging_10_0' type='interpolated'>
+              <center value='0' />
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Multipolygon' />
+            <encodings>
+            <lod column='[federated.1shopsphere].[none:state:nk]' />
+            <color column='[federated.1shopsphere].[sum:profit:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[Latitude (generated)]</rows>
+        <cols>[federated.1shopsphere].[Longitude (generated)]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Margin by Discount">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit margin by discount level (above 20% = loss)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Discount Band" datatype='string' name='[Calculation_Band]' role='dimension' type='nominal'>
+          <calculation class='tableau' formula='IF [discount] = 0 THEN "0%"&#10;ELSEIF [discount] &lt;= 0.2 THEN "1-20%"&#10;ELSEIF [discount] &lt;= 0.4 THEN "21-40%"&#10;ELSEIF [discount] &lt;= 0.6 THEN "41-60%"&#10;ELSE "&gt;60%" END' />
+        </column>
+        <column caption="Profit Margin" datatype='real' default-format="p0.0%" name='[Calculation_Margin]' role='measure' type='quantitative'>
+          <calculation class='tableau' formula="SUM([profit]) / SUM([sales])" />
+        </column>
+        <column caption="Profit or Loss" datatype='string' name='[Calculation_PL]' role='measure' type='nominal'>
+          <calculation class='tableau' formula='IF SUM([profit]) &gt;= 0 THEN "Profit" ELSE "Loss" END' />
+        </column>
+        <column caption="Discount" datatype='real' default-format="p0.0%" name='[discount]' role='measure' type='quantitative' />
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+        <column-instance column='[Calculation_Margin]' derivation='User' name='[usr:Calculation_Margin:qk]' pivot='key' type='quantitative' />
+        <column-instance column='[Calculation_Band]' derivation='None' name='[none:Calculation_Band:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Calculation_PL]' derivation='User' name='[usr:Calculation_PL:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <color column='[federated.1shopsphere].[usr:Calculation_PL:nk]' />
+            <text column='[federated.1shopsphere].[usr:Calculation_Margin:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[usr:Calculation_Margin:qk]</rows>
+        <cols>[federated.1shopsphere].[none:Calculation_Band:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Profit by Sub-Category">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit by sub-category</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit or Loss" datatype='string' name='[Calculation_PL]' role='measure' type='nominal'>
+          <calculation class='tableau' formula='IF SUM([profit]) &gt;= 0 THEN "Profit" ELSE "Loss" END' />
+        </column>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="Sub-Category" datatype='string' name='[sub_category]' role='dimension' type='nominal' />
+        <column-instance column='[sub_category]' derivation='None' name='[none:sub_category:nk]' pivot='key' type='nominal' />
+        <column-instance column='[profit]' derivation='Sum' name='[sum:profit:qk]' pivot='key' type='quantitative' />
+        <column-instance column='[Calculation_PL]' derivation='User' name='[usr:Calculation_PL:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+        <sort class='computed' column='[federated.1shopsphere].[none:sub_category:nk]' direction='DESC' using='[federated.1shopsphere].[sum:profit:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <color column='[federated.1shopsphere].[usr:Calculation_PL:nk]' />
+            <text column='[federated.1shopsphere].[sum:profit:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[none:sub_category:nk]</rows>
+        <cols>[federated.1shopsphere].[sum:profit:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Loss-Making States">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>The 10 loss-making states</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit or Loss" datatype='string' name='[Calculation_PL]' role='measure' type='nominal'>
+          <calculation class='tableau' formula='IF SUM([profit]) &gt;= 0 THEN "Profit" ELSE "Loss" END' />
+        </column>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="State" datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+        <column-instance column='[state]' derivation='None' name='[none:state:nk]' pivot='key' type='nominal' />
+        <column-instance column='[profit]' derivation='Sum' name='[sum:profit:qk]' pivot='key' type='quantitative' />
+        <column-instance column='[Calculation_PL]' derivation='User' name='[usr:Calculation_PL:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1shopsphere].[none:state:nk]'>
+            <groupfilter expression='SUM([profit]) &lt; 0' function='filter' user:ui-enumeration='all' user:ui-marker='filter-by'>
+              <groupfilter function='level-members' level='[none:state:nk]' />
+            </groupfilter>
+          </filter>
+        <sort class='computed' column='[federated.1shopsphere].[none:state:nk]' direction='ASC' using='[federated.1shopsphere].[sum:profit:qk]' />
+        <slices>
+          <column>[federated.1shopsphere].[none:state:nk]</column>
+        </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <color column='[federated.1shopsphere].[usr:Calculation_PL:nk]' />
+            <text column='[federated.1shopsphere].[sum:profit:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[none:state:nk]</rows>
+        <cols>[federated.1shopsphere].[sum:profit:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Top 10 Loss Products">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Top 10 loss-making products</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit or Loss" datatype='string' name='[Calculation_PL]' role='measure' type='nominal'>
+          <calculation class='tableau' formula='IF SUM([profit]) &gt;= 0 THEN "Profit" ELSE "Loss" END' />
+        </column>
+        <column caption="Product Name" datatype='string' name='[product_name]' role='dimension' type='nominal' />
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column-instance column='[product_name]' derivation='None' name='[none:product_name:nk]' pivot='key' type='nominal' />
+        <column-instance column='[profit]' derivation='Sum' name='[sum:profit:qk]' pivot='key' type='quantitative' />
+        <column-instance column='[Calculation_PL]' derivation='User' name='[usr:Calculation_PL:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1shopsphere].[none:product_name:nk]'>
+            <groupfilter count='10' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
+              <groupfilter direction='ASC' expression='SUM([profit])' function='order' user:ui-marker='order'>
+                <groupfilter function='level-members' level='[none:product_name:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+        <sort class='computed' column='[federated.1shopsphere].[none:product_name:nk]' direction='ASC' using='[federated.1shopsphere].[sum:profit:qk]' />
+        <slices>
+          <column>[federated.1shopsphere].[none:product_name:nk]</column>
+        </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <color column='[federated.1shopsphere].[usr:Calculation_PL:nk]' />
+            <text column='[federated.1shopsphere].[sum:profit:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[none:product_name:nk]</rows>
+        <cols>[federated.1shopsphere].[sum:profit:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Profit by Segment">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit margin by customer segment</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit Margin" datatype='real' default-format="p0.0%" name='[Calculation_Margin]' role='measure' type='quantitative'>
+          <calculation class='tableau' formula="SUM([profit]) / SUM([sales])" />
+        </column>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="Sales" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[sales]' role='measure' type='quantitative' />
+        <column caption="Segment" datatype='string' name='[segment]' role='dimension' type='nominal' />
+        <column-instance column='[segment]' derivation='None' name='[none:segment:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Calculation_Margin]' derivation='User' name='[usr:Calculation_Margin:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <text column='[federated.1shopsphere].[usr:Calculation_Margin:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[none:segment:nk]</rows>
+        <cols>[federated.1shopsphere].[usr:Calculation_Margin:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Profit by Ship Mode">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='12'>Profit by shipping mode</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ShopSphere Sales' name='federated.1shopsphere' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1shopsphere'>
+        <column caption="Profit" datatype='real' default-format='c"$"#,##0;-"$"#,##0' name='[profit]' role='measure' type='quantitative' />
+        <column caption="Ship Mode" datatype='string' name='[ship_mode]' role='dimension' type='nominal' />
+        <column-instance column='[ship_mode]' derivation='None' name='[none:ship_mode:nk]' pivot='key' type='nominal' />
+        <column-instance column='[profit]' derivation='Sum' name='[sum:profit:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+        <sort class='computed' column='[federated.1shopsphere].[none:ship_mode:nk]' direction='DESC' using='[federated.1shopsphere].[sum:profit:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+            <text column='[federated.1shopsphere].[sum:profit:qk]' />
+            </encodings>
+          <style>
+            <style-rule element='mark'>
+              <format attr='mark-labels-show' value='true' />
+              <format attr='mark-labels-cull' value='true' />
+            </style-rule>
+          </style>
+          </pane>
+        </panes>
+        <rows>[federated.1shopsphere].[none:ship_mode:nk]</rows>
+        <cols>[federated.1shopsphere].[sum:profit:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Executive Overview">
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' />
+      <zones>
+        <zone h='100000' id='30' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone h='8000' id='11' type-v2='text' w='100000' x='0' y='0'>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='18'>ShopSphere - Executive Overview</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#52514e' fontsize='10'>Sales grow every year, but margin slipped in 2017. Losses are concentrated in a few states and in Furniture.</run>
+          </formatted-text>
+        </zone>
+        <zone h='12000' id='12' name="KPI Sales" w='20000' x='0' y='8000' />
+        <zone h='12000' id='13' name="KPI Profit" w='20000' x='20000' y='8000' />
+        <zone h='12000' id='14' name="KPI Margin" w='20000' x='40000' y='8000' />
+        <zone h='12000' id='15' name="KPI Orders" w='20000' x='60000' y='8000' />
+        <zone h='12000' id='16' name="KPI Discount" w='20000' x='80000' y='8000' />
+        <zone h='38000' id='17' name="Monthly Sales Trend" w='62000' x='0' y='20000' />
+        <zone h='38000' id='18' name="Margin by Year" w='38000' x='62000' y='20000' />
+        <zone h='42000' id='19' name="Profit Map" w='62000' x='0' y='58000' />
+        <zone h='21000' id='20' name="Profit by Category" w='38000' x='62000' y='58000' />
+        <zone h='21000' id='21' name="Profit by Region" w='38000' x='62000' y='79000' />
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="Profit Leaks">
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' />
+      <zones>
+        <zone h='100000' id='31' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone h='8000' id='22' type-v2='text' w='100000' x='0' y='0'>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='18'>ShopSphere - Where Profit Leaks</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#52514e' fontsize='10'>Every discount above 20% loses money. 10 states and the Tables, Bookcases and Supplies sub-categories lose money overall.</run>
+          </formatted-text>
+        </zone>
+        <zone h='46000' id='23' name="Margin by Discount" w='50000' x='0' y='8000' />
+        <zone h='46000' id='24' name="Profit by Sub-Category" w='50000' x='50000' y='8000' />
+        <zone h='46000' id='25' name="Loss-Making States" w='34000' x='0' y='54000' />
+        <zone h='46000' id='26' name="Top 10 Loss Products" w='66000' x='34000' y='54000' />
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="Customers and Shipping">
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' />
+      <zones>
+        <zone h='100000' id='32' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone h='8000' id='27' type-v2='text' w='100000' x='0' y='0'>
+          <formatted-text>
+            <run bold='true' fontcolor='#0b0b0b' fontsize='18'>ShopSphere - Customers and Shipping</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#52514e' fontsize='10'>Home Office has the best margin. Shipping mode is not a cause of the profit problem.</run>
+          </formatted-text>
+        </zone>
+        <zone h='92000' id='28' name="Profit by Segment" w='50000' x='0' y='8000' />
+        <zone h='92000' id='29' name="Profit by Ship Mode" w='50000' x='50000' y='8000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name="KPI Sales" />
+    <window class='worksheet' name="KPI Profit" />
+    <window class='worksheet' name="KPI Margin" />
+    <window class='worksheet' name="KPI Orders" />
+    <window class='worksheet' name="KPI Discount" />
+    <window class='worksheet' name="Monthly Sales Trend" />
+    <window class='worksheet' name="Margin by Year" />
+    <window class='worksheet' name="Profit by Category" />
+    <window class='worksheet' name="Profit by Region" />
+    <window class='worksheet' name="Profit Map" />
+    <window class='worksheet' name="Margin by Discount" />
+    <window class='worksheet' name="Profit by Sub-Category" />
+    <window class='worksheet' name="Loss-Making States" />
+    <window class='worksheet' name="Top 10 Loss Products" />
+    <window class='worksheet' name="Profit by Segment" />
+    <window class='worksheet' name="Profit by Ship Mode" />
+    <window class='dashboard' maximized='true' name="Executive Overview" />
+    <window class='dashboard' maximized='false' name="Profit Leaks" />
+    <window class='dashboard' maximized='false' name="Customers and Shipping" />
+  </windows>
+</workbook>
